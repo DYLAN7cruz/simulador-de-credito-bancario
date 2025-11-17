@@ -1,0 +1,329 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e293b 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 16px;
+  color: #0f172a;
+}
+
+/* Contenedor principal */
+.container {
+  width: 100%;
+  max-width: 950px;
+  background: #f9fafb;
+  border-radius: 0;                 /* SIN bordes redondos */
+  border: 1px solid #e5e7eb;
+  padding: 24px 28px 26px;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    0 22px 40px rgba(15, 23, 42, 0.65);
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Encabezado */
+h1 {
+  text-align: center;
+  margin-bottom: 6px;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* Secciones */
+.section-title {
+  font-size: 17px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-help {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+/* Grid de inputs */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+/* Inputs y select */
+input[type="number"],
+select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 0;                 /* SIN bordes redondos */
+  border: 1px solid #d4d4d8;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s,
+    transform 0.08s;
+}
+
+input[type="number"]:hover,
+select:hover {
+  background-color: #f4f4f5;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+  background-color: #ffffff;
+}
+
+.hint {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Radio group */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.radio-group label {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 0;                 /* SIN bordes redondos */
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    transform 0.08s;
+}
+
+.radio-group input[type="radio"] {
+  accent-color: #2563eb;
+}
+
+.radio-group label:hover {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #111827;
+  transform: translateY(-1px);
+}
+
+/* Fórmula */
+.formula-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.formula-row label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formula-display {
+  background: #eff6ff;
+  border-radius: 0;                 /* SIN bordes redondos */
+  border: 1px solid #bfdbfe;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+/* Botones */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 0;                 /* SIN bordes redondos */
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.08s,
+    border-color 0.15s;
+}
+
+.btn-primary {
+  background: #111827;
+  color: #f9fafb;
+  border: 1px solid #111827;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.55);
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.65);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+  border: 1px solid #d4d4d8;
+}
+
+.btn-secondary:hover {
+  background: #f97316;
+  color: #111827;
+  border-color: #f97316;
+  transform: translateY(-1px);
+}
+
+/* Resultado */
+.result-box {
+  display: none;
+  margin-top: 10px;
+  border-radius: 0;                 /* SIN bordes redondos */
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.result-box.success {
+  background: #ecfdf3;
+  border-color: #22c55e;
+  color: #14532d;
+}
+
+.result-box.error {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.result-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.result-details {
+  font-size: 13px;
+}
+
+/* Campo de incógnita resaltado */
+.unknown-field {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+  background: #fff7ed;
+}
+
+/* Pie de página */
+.footer-note {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #6b7280;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* ===== Tabla de amortización ===== */
+
+.table-wrapper {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.amortization-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.amortization-table thead {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.amortization-table th,
+.amortization-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+}
+
+.amortization-table th:first-child,
+.amortization-table td:first-child {
+  text-align: center;
+}
+
+.amortization-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.amortization-table tbody tr:hover {
+  background: #eef2ff;
+}

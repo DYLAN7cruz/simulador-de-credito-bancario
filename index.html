@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proyecto: Simulador de Crédito Bancario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Simulador de Crédito Bancario</h1>
+      <p class="subtitle">
+      </p>
+    </header>
+
+    <!-- Paso 1: datos de entrada -->
+    <section>
+      <h2 class="section-title">Datos de entrada</h2>
+      <p class="section-help">
+        Ingresa los datos del crédito. Luego elige el tipo de tabla y genera el plan de pagos.
+      </p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="loanAmount">Monto del crédito C</label>
+          <input type="number" id="loanAmount" step="0.01" min="0" placeholder="Ej: 10000" />
+          <p class="hint">Capital prestado.</p>
+        </div>
+
+        <div class="field">
+          <label for="annualRate">Tasa de interés anual i (%)</label>
+          <input type="number" id="annualRate" step="0.01" min="0" placeholder="Ej: 12" />
+          <p class="hint">En porcentaje. Ej: 12 = 12% anual.</p>
+        </div>
+
+        <div class="field">
+          <label for="years">Tiempo en años n</label>
+          <input type="number" id="years" step="0.01" min="0" placeholder="Ej: 5" />
+          <p class="hint">Duración total del crédito.</p>
+        </div>
+
+        <div class="field">
+          <label for="paymentsPerYear">Pagos por año m</label>
+          <input type="number" id="paymentsPerYear" step="1" min="1" placeholder="Ej: 12" />
+          <p class="hint">Ej: 12 mensual, 4 trimestral, 1 anual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paso 2: tipo de tabla -->
+    <section>
+      <h2 class="section-title">Selecciona el tipo de tabla</h2>
+      <p class="section-help">
+        Elige si quieres amortización por <strong>tabla Francesa</strong> (cuota constante)
+        o <strong>tabla Alemana</strong> (capital constante, cuotas decrecientes).
+      </p>
+
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="tableType" value="francesa" checked />
+          Tabla Francesa (cuota constante)
+        </label>
+        <label>
+          <input type="radio" name="tableType" value="alemana" />
+          Tabla Alemana (capital constante)
+        </label>
+      </div>
+    </section>
+
+    <!-- Paso 3: generar tabla -->
+    <section>
+      <h2 class="section-title">Generar tabla de amortización</h2>
+      <p class="section-help">
+      </p>
+
+      <div class="btn-row">
+        <button id="btnCalculate" class="btn btn-primary">Calcular cuotas</button>
+        <button id="btnClear" class="btn btn-secondary" type="button">Limpiar todo</button>
+      </div>
+
+      <div id="resultBox" class="result-box">
+        <div id="resultTitle" class="result-title"></div>
+        <div id="resultDetails" class="result-details"></div>
+      </div>
+    </section>
+
+    <!-- Paso 4: tabla de resultados -->
+    <section id="resultsSection" style="display:none;">
+      <h2 class="section-title">Tabla de pagos</h2>
+      <p class="section-help">
+        Detalle de cada período: cuota, capital amortizado, intereses y saldo restante.
+      </p>
+
+      <div id="summaryBox" class="result-box success">
+        <div class="result-title">Resumen del crédito</div>
+        <div class="result-details" id="summaryDetails"></div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="amortization-table">
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>Cuota</th>
+              <th>Capital amortizado</th>
+              <th>Interés</th>
+              <th>Saldo restante</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- filas generadas por JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Dylan Cruz
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
